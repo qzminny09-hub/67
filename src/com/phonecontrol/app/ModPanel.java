@@ -32,19 +32,19 @@ class ModPanel extends LinearLayout {
         setGravity(Gravity.CENTER_HORIZONTAL);
         TextView title = Look.text(getContext(), "Enter passcode", 18, MainActivity.INK);
         title.setPadding(0, dp(12), 0, dp(14));
-        addView(title);
+        addView(title, new LayoutParams(-2, -2));
         LinearLayout dots = new LinearLayout(getContext());
         for (int i = 0; i < 4; i++) {
             LayoutParams p = new LayoutParams(dp(14), dp(14));
             p.setMargins(dp(8), 0, dp(8), dp(18));
             dots.addView(new View(getContext()), p);
         }
-        addView(dots);
+        addView(dots, new LayoutParams(-2, -2));
         paint(dots);
         String[] keys = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"};
         LinearLayout row = null;
         for (int i = 0; i < keys.length; i++) {
-            if (i % 3 == 0) { row = new LinearLayout(getContext()); addView(row); }
+            if (i % 3 == 0) { row = new LinearLayout(getContext()); addView(row, new LayoutParams(-2, -2)); }
             String k = keys[i];
             TextView b = Look.text(getContext(), k, 24, MainActivity.INK);
             b.setGravity(Gravity.CENTER);
