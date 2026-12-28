@@ -771,8 +771,13 @@ public class MainActivity extends Activity {
         Button x = new Button(this);
         x.setText(s);
         x.setAllCaps(false);
+        x.setTextColor(INK);
+        x.setStateListAnimator(null);
+        x.setBackground(Look.tap(Color.rgb(42, 63, 68), dp(24)));
         x.setOnClickListener(v -> r.run());
-        bar.addView(x, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(48), 1);
+        p.setMargins(dp(3), dp(4), dp(3), dp(8));
+        bar.addView(x, p);
     }
 
     private EditText field(String hint, String value) {

@@ -152,6 +152,7 @@ public class ModService extends AccessibilityService implements SensorEventListe
         f.setOnTouchListener(new Drag(m.widthPixels - size));
         f.setOnClickListener(v -> openMenu());
         button = f;
+        if (menu != null) f.setVisibility(View.GONE);
         wm.addView(f, buttonAt);
     }
 
@@ -235,17 +236,21 @@ public class ModService extends AccessibilityService implements SensorEventListe
         wm.getDefaultDisplay().getRealMetrics(m);
         back.addView(scroll, new FrameLayout.LayoutParams(Math.min(m.widthPixels, dp(480)), -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
         menu = back;
+        if (button != null) button.setVisibility(View.GONE);
         wm.addView(back, window(-1, -1, 0));
         scroll.setTranslationY(dp(420));
         scroll.animate().translationY(0).setDuration(230).start();
     }
 
-    private void closeMenu() { drop(menu); menu = null; }
+    private void closeMenu() {
+        drop(menu);
+        menu = null;
+        if (button != null) button.setVisibility(View.VISIBLE);
+    }
 
-    /** Newer windows sit on top, so put the button and any open menu back above a mod that was just added. */
+    /** Newer windows sit on top, so put the button back above a mod that was just added. */
     private void raise() {
         if (button != null) { drop(button); wm.addView(button, buttonAt); }
-        if (menu != null) { drop(menu); wm.addView(menu, window(-1, -1, 0)); }
     }
 
     // ---------- Mods ----------
@@ -297,6 +302,7 @@ public class ModService extends AccessibilityService implements SensorEventListe
         } else if (m == Mods.STATS) {
             v = stats();
             p = window(-2, -2, THROUGH);
+            p.gravity = Gravity.TOP | Gravity.RIGHT;
             p.x = dp(12);
             p.y = system("status_bar_height", "dimen", dp(28)) + dp(8);
         } else {
