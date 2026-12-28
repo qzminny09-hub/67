@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mods_about">Adds a Mods button to the bottom of your screen and draws the mods you switch on. It does not read your screen, your typing or your notifications.</string>
+</resources>
