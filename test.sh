@@ -5,7 +5,7 @@ P=com.phonecontrol.app; mkdir -p shots
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
 shot() { sleep "${2:-2}"; adb exec-out screencap -p > "shots/$1.png"; }
 tap() { adb shell input tap "$1" "$2"; sleep "${3:-1}"; }
-adb wait-for-device; timeout 400 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'
+timeout 120 adb wait-for-device || exit 1; timeout 400 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'
 adb shell wm size; adb shell wm density
 adb shell settings put global hide_error_dialogs 1
 adb shell cmd overlay enable com.android.internal.systemui.navbar.threebutton

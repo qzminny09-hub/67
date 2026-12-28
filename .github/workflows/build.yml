@@ -1,5 +1,8 @@
 name: Build APK
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [phone-control]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -17,17 +20,19 @@ jobs:
           B="$ANDROID_HOME/cmdline-tools/latest/bin"; I="system-images;android-34;google_apis;x86_64"
           yes | "$B/sdkmanager" "$I" emulator platform-tools > /dev/null
           sudo chmod 666 /dev/kvm
+          export ANDROID_AVD_HOME="$HOME/avd"; mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$B/avdmanager" create avd -n p -k "$I" -d pixel_6
           nohup "$ANDROID_HOME/emulator/emulator" -avd p -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 > emulator.log 2>&1 &
+          sleep 15; cat emulator.log
       - name: Try the app
+        timeout-minutes: 14
         run: bash test.sh
-      - uses: actions/upload-artifact@v4
+      - name: Save test pictures
         if: always()
-        with:
-          name: shots
-          path: |
-            shots
-            emulator.log
+        run: |
+          tail -5 emulator.log
+          cd shots && git init -q -b phone-control-test && git add . && git -c user.name=test -c user.email=test@example.com commit -qm "Test pictures"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" phone-control-test
       - name: Publish the APK
         if: contains(github.event.head_commit.message, '[release]')
         env:
